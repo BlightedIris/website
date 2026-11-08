@@ -1,0 +1,25 @@
+{
+    "name" : "Ricardo Carvalho",
+    "subheading" : "Audio, Code & FPGA",
+    "contacts" : [
+        {
+            "type" : "email",
+            "value": "ricardo.al.carvalho@proton.me"
+        },
+        {
+            "type" : "github",
+            "value" : "BlightedIris"
+        },
+        {
+            "type" : "location",
+            "value" : "Portugal"
+        }
+    ],
+    "profile": [
+        "QA: 4 years",
+        "Software Development: 3 years",
+        "Music, Audio & Sound Design: 10+ years",
+        "FPGA: 1 year",
+        "Description: Generalist with particular interest and expertise in systems engeneering."
+    ]
+}

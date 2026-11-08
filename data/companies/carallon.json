@@ -1,0 +1,23 @@
+{
+    "company" : {
+        "name" : "Carallon",
+        "picture" : "carallon.png",
+        "website" : "https://carallon.com/"
+    },
+    "roles" : [
+        {
+            "name" : "Q.A. Engingeer",
+            "service_start" : "Nov. 2024",
+            "service_end" : "Dec. 2026",
+            "functions" : [
+                "QA'd 100Gb/s FPGA driven Video Processor.",
+                "Architected software infrastructure to control hardware via APIs, gRPC and I2C for testing using Python and JS/TS",
+                "Created a distributed computing infrastructure to delegate tasks across multiple client computers, designed database schemas and used docker for deployment.",
+                "Settled the practices for thermal testing, codified the method and executed them from unit inception to market.",
+                "Created a network routing and load testing framework and tests in using Scapy and using open Source tools like l2perf to test network switches at speeds of 10Gb/s.",
+                "Created a software and hardware test plans for an OEM network switch project based on the iStax software stack",
+                "Created UIs for local applications in order to make them more accessible and user friendly."
+            ]
+        }
+    ]
+}

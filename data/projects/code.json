@@ -1,0 +1,34 @@
+{
+    "code" : [
+        {
+            "name" : "Website",
+            "source" : "https://github.com/BlightedIris/website.git",
+            "image" : "website.png",
+            "description" : "This website."
+        },
+        {
+            "name" : "SNN",
+            "source" : "https://github.com/BlightedIris/LIF.git",
+            "image" : "snn.png",
+            "description" : "A spinking neural network that classifies MNIST handrwitten digits for a CyclonV FPGA."
+        },
+        {
+            "name" : "PTSV",
+            "source" : "https://github.com/BlightedIris/ptsv.git",
+            "image" : "ptsv.png",
+            "description" : "A framework and set of primitives to design neural networks for FPGA."
+        },
+        {
+            "name" : "Jade",
+            "source": "https://github.com/BlightedIris/jade.git",
+            "image" : "jade.png",
+            "description" : "A vibecoded editor to do FPGA work."
+        },
+        {
+            "name" : "Ponggers",
+            "source" : "https://github.com/BlightedIris/ponggers2.git",
+            "image" : "pongers.png",
+            "description" : "My first python project. An emulation of the classic game Pong."
+        }
+    ]
+}
