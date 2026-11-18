@@ -6,6 +6,7 @@ interface Contact {
 export function HeaderComponent({ id }: { id: any }) {
     return (
         <div class="header">
+
           <div class="logo">
             <img src="/data/images/logo.png"></img>
             <svg class="ring" viewBox="0 0 100 100">
@@ -20,7 +21,7 @@ export function HeaderComponent({ id }: { id: any }) {
               </text>
             </svg>
           </div>
-            
+
           <div class="right-section ">
             <div class="subheader">
                 <h2>{id["subheading"]}</h2>

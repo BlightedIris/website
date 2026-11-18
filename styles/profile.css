@@ -1,0 +1,17 @@
+.profile {
+	width: 70vw;
+	display: flexbox;
+	justify-content: center;
+	justify-self: center;
+	background-color: hsl(0, 0%, 3%);
+	text-align: center;
+}
+
+.description {
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.story {
+	font-size: 1.2cap;
+}
