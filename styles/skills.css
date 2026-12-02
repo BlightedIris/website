@@ -1,0 +1,128 @@
+/* Skills section. Markup: components/skills.tsx.
+   A full-width band in a slightly lighter red; the content inside is 80% of the page (like the timeline),
+   and text scales with that width ("cqw" = 1% of the content width). */
+
+.skills {
+	--gold: hsl(30, 50%, 60%);
+	--deep-red: hsl(353, 47%, 17%);
+	--band: hsl(353, 38%, 23%); /* a slightly lighter red than the page, to set the section apart */
+
+	margin-top: 3rem;
+	padding: 4.5rem 10% 5rem;
+	background: var(--band);
+	container-type: inline-size;
+	font-family: var(--serif);
+}
+
+.skills > * {
+	font-size: clamp(1rem, 1.05cqw, 2.2rem);
+}
+
+/* Section heading: large spaced gold capitals */
+.skills-title {
+	margin-bottom: 1.2em;
+	font-size: clamp(2.2rem, 3.6cqw, 6rem);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	margin-right: -0.25em; /* keeps it centred despite the trailing letter-spacing */
+	line-height: 1;
+	text-align: center;
+	color: var(--gold);
+}
+
+/* Three cards side by side, equal width and height. Stacks on narrow screens. */
+.skills-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+	gap: 2em;
+}
+
+.skills-card {
+	box-sizing: border-box;
+	padding: 1.4em 1.6em;
+	background: #f5f5f5;
+	border: 1px solid var(--gold);
+	color: #222;
+}
+
+.skills-card h3 {
+	margin-bottom: 0.8em;
+	text-align: center;
+	font-size: 1.35em;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	color: var(--deep-red);
+}
+
+.skills-card ul {
+	list-style: none;
+	padding: 0;
+}
+
+.skills-card li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 0.35em 0;
+	font-size: 1.1em;
+	border-bottom: 1px solid hsl(30, 50%, 60%, 0.35);
+}
+
+.skills-card li:last-child {
+	border-bottom: 0;
+}
+
+/* Level squares */
+.skill-level {
+	display: inline-flex;
+	gap: 0.22em;
+	flex-shrink: 0;
+}
+
+.skill-level span {
+	width: 0.6em;
+	height: 0.6em;
+	border: 1px solid var(--deep-red);
+	box-sizing: border-box;
+}
+
+.skill-level span.filled {
+	background: var(--deep-red);
+}
+
+/* Scale legend: one row, squares above each description, values separated by "/".
+   Everything is top-aligned, so all the squares sit on the same line whatever the text length. */
+.skills-scale {
+	margin-top: 2em;
+	display: flex;
+	align-items: flex-start;
+	gap: 1em;
+}
+
+.skills-scale-step {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5em;
+	text-align: center;
+}
+
+.skills-scale-divider {
+	color: var(--gold);
+	font-size: 1.4em;
+	line-height: 0.5; /* centre the "/" on the row of squares */
+}
+
+/* Narrow screens: stack the legend */
+@container (max-width: 40em) {
+	.skills-scale {
+		flex-direction: column;
+	}
+
+	.skills-scale-divider {
+		display: none;
+	}
+}

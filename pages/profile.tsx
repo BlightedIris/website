@@ -1,6 +1,6 @@
 import { Navbar, NavbarStyle } from "../components/navbar";
 import { ProfileComponent } from "../components/profile"
-import { SkillsComponent } from "../components/skills"
+import { SkillsComponent, SkillsStyle } from "../components/skills"
 import { TimelineStyle } from "../components/timeline";
 import { get_json } from "../utils/json";
 import { join } from "path"
@@ -16,6 +16,7 @@ export function Profile() {
 			<NavbarStyle />
 			<link rel="stylesheet" href="/styles/profile.css"/>
 			<TimelineStyle />
+			<SkillsStyle />
 		</head>
 		<body>
 		<canvas id="background"></canvas>
