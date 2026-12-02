@@ -86,37 +86,11 @@ body {
 	margin-top: 40px;
 }
 
-.navbar {
-	position: absolute;
-	top: 5px;
-	left: 0;
-	right: 0;
-	box-sizing: border-box;
-	padding: 0px;
-	font-size: 2cap;
-	display: flex;
-	justify-content: center;
-	gap: 8px;
-	margin-top: 10px;
-	margin-bottom: -40px;
-}
-
-.bullet {
-	color: hsl(30, 50%, 60%);
-	border: 1px solid transparent;
-	transition: border-color 0.3s ease;
-	text-decoration: none;
-}
-
-.bullet:hover {
-	border-bottom: 1px solid hsl(30, 50%, 60%);
-}
-
 .section {
 	background-color: hsl(353, 47%, 17%);
 }
 
-.home {
-	width: 5%;
-	aspect-ratio: 1;
+/* Wrapper for normal pages: starts the content below the floating navbar. */
+.page {
+	padding-top: var(--navbar-height);
 }

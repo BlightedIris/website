@@ -2,7 +2,7 @@ import { readdirSync } from "fs";
 import { HeaderComponent } from "../components/header"
 import { join } from "path"
 import { get_json } from "../utils/json";
-import { Navbar } from "../components/navbar";
+import { Navbar, NavbarStyle } from "../components/navbar";
 
 export function Index() {
 	if (Bun.env.ROOT_DIR == null) {
@@ -15,11 +15,12 @@ export function Index() {
 		<html>
 			<head>
 				<link rel="stylesheet" href="/styles/styles.css"></link>
+				<NavbarStyle />
 				<script type="module" src="/scripts/background.js"></script>
 			</head>
 			<body>
 				<canvas id="background"></canvas>
-				<Navbar />
+				<Navbar current="/" />
 				<HeaderComponent id={id} />
 			</body>
 		</html>

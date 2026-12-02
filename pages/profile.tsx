@@ -1,4 +1,4 @@
-import { Navbar } from "../components/navbar";
+import { Navbar, NavbarStyle } from "../components/navbar";
 import { ProfileComponent } from "../components/profile"
 import { SkillsComponent } from "../components/skills"
 import { get_json } from "../utils/json";
@@ -12,14 +12,15 @@ export function Profile() {
 		<html>
 		<head>
 			<link rel="stylesheet" href="/styles/styles.css"/>
+			<NavbarStyle />
 			<link rel="stylesheet" href="/styles/profile.css"/>
 			<link rel="stylesheet" href="/timeline.css"/>
 			<script type="module" src="/timeline.js"></script>
 		</head>
 		<body>
-		<div>
-			<a href="/"><img class="home" src="/data/images/logo.png"/></a>
-			<Navbar />
+		<canvas id="background"></canvas>
+		<div class="page">
+			<Navbar current="/profile" />
 			<ProfileComponent id={id} />
 			<SkillsComponent skills={skills} />
 		</div>
