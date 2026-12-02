@@ -21,6 +21,22 @@ if (!timeline_build.success) {
 const timeline_js = timeline_build.outputs.find((o) => o.kind === "entry-point")!;
 const timeline_css = timeline_build.outputs.find((o) => o.path.endsWith(".css"))!;
 
+// Without a doctype, browsers render in "quirks mode": an old compatibility mode with
+// different layout rules (e.g. class names match case-insensitively).
+const DOCTYPE = new TextEncoder().encode("<!DOCTYPE html>");
+
+function html_response(node: VNode, status = 200) {
+	const html = renderToReadableStream(node);
+	const body = new ReadableStream({
+		async start(controller) {
+			controller.enqueue(DOCTYPE);
+			for await (const chunk of html) controller.enqueue(chunk);
+			controller.close();
+		},
+	});
+	return new Response(body, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
 async function serve_page(page: string) {
 	let item: Record<string, VNode> = {
 		"home" : < Index />,
@@ -29,11 +45,9 @@ async function serve_page(page: string) {
 		// "projects" : < Projects />,
 	}
 	if (item[page] == null) {
-		return new Response(renderToReadableStream(< P404 />), {
-		headers: {"Content-Type": "text/html", "status": "404"}
-		})
-	}	
-	return new Response(renderToReadableStream(item[page]), {headers: {"Content-Type": "text/html; charset=utf-8"}})
+		return html_response(< P404 />, 404)
+	}
+	return html_response(item[page])
 }
 
 const server =  Bun.serve({
@@ -41,7 +55,7 @@ const server =  Bun.serve({
   
   routes: {
     "/": () =>  serve_page("home"),
-    "/data/images/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, new URL(req.url).pathname)), {"headers": {"Content-Type": "image/png "}}),
+    "/data/images/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, decodeURIComponent(new URL(req.url).pathname)))), // Bun sets the right image type from the extension
     "/styles/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, new URL(req.url).pathname)), {"headers" : {"Content-Type" : "text/css"}}),
     "/scripts/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, new URL(req.url).pathname)), {"headers" : {"Content-Type" : "application/javascript"}}),
 	"/timeline.js": () => new Response(timeline_js, {"headers" : {"Content-Type" : "application/javascript"}}),
