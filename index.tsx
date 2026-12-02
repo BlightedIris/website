@@ -4,6 +4,7 @@ import { join } from "path";
 import { P404 } from "./pages/404.tsx";
 import type { VNode } from "preact";
 import { Profile } from "./pages/profile.tsx"
+import { Experience } from "./pages/experience.tsx";
 if (!Bun.env.ROOT_DIR) {
   throw new Error ("ROOT_DIR environment variable not set!")
 }
@@ -28,7 +29,7 @@ async function serve_page(page: string) {
 	let item: Record<string, VNode> = {
 		"home" : < Index />,
 		"profile" : < Profile />,
-		// "experience" : < Experience />,
+		"experience" : < Experience />,
 		// "projects" : < Projects />,
 	}
 	if (item[page] == null) {

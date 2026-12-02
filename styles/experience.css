@@ -1,0 +1,269 @@
+/* Experience page: vertical timeline. Markup: components/experience.tsx. Behaviour: scripts/experience.js.
+   Reuses the dot, date label and arrow styles from timeline.css.
+   As on the Profile timeline, each date has --pos = its distance from the current role. */
+
+/* Snap scrolling on this page: each role card settles in the middle of the window.
+   The top of the page is a snap point too, so you can always scroll back up to it. */
+html:has(.experience) {
+	scroll-snap-type: y mandatory;
+}
+
+html:has(.experience) .page {
+	scroll-snap-align: start;
+}
+
+/* --- Intro band: "Professional Description" on gold, like the statement on the Profile page --- */
+
+.professional {
+	margin-top: 2.5rem;
+	padding: 2.4rem max(10%, calc((100% - 60ch) / 2)) 2.6rem;
+	background: hsl(30, 50%, 60%);
+	color: hsl(353, 47%, 17%);
+	font-family: var(--serif);
+	text-align: center;
+}
+
+.professional h2 {
+	margin-bottom: 0.9em;
+	font-size: clamp(1.4rem, 2.2vw, 2.4rem);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	margin-right: -0.25em; /* keeps it centred despite the trailing letter-spacing */
+}
+
+.professional p {
+	font-size: clamp(1.15rem, 1.5vw, 1.8rem);
+	font-style: italic;
+	font-weight: 450;
+	line-height: 1.5;
+}
+
+.experience {
+	--gold: hsl(30, 50%, 60%);
+	--deep-red: hsl(353, 47%, 17%);
+	--speed: 450ms;
+	--ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+	width: 80%;
+	margin: 0 auto 5rem;
+	container-type: inline-size;
+	font-family: var(--serif);
+}
+
+/* Same scaling as the timeline: text grows with the section's width, everything else is in em */
+.experience > * {
+	--slot: 7em; /* vertical distance between neighbouring dates */
+	--edge: 2;   /* how far (in slots) the line runs out when there's more; keep in sync with EDGE in the JS */
+	font-size: clamp(1rem, 1.05cqw, 2.2rem);
+}
+
+.experience-title {
+	margin: 1.4em 0 1.2em;
+	font-size: clamp(2.2rem, 3.6cqw, 6rem);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	margin-right: -0.25em; /* keeps it centred despite the trailing letter-spacing */
+	line-height: 1;
+	text-align: center;
+	color: var(--gold);
+}
+
+/* Rail on the left, cards on the right */
+.experience-layout {
+	display: grid;
+	grid-template-columns: 9em 1fr;
+	gap: 3em;
+	align-items: start;
+}
+
+/* --- Date rail ------------------------------------------------------------ */
+
+/* Stays vertically centred in the window while the page scrolls, level with the centred card */
+.experience-rail {
+	position: sticky;
+	top: calc(50vh - (var(--slot) * var(--edge) * 2 + 7em) / 2);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75em;
+}
+
+.experience-rail .timeline-arrow {
+	margin: 0;
+}
+
+.experience-stage {
+	position: relative;
+	width: 100%;
+	height: calc(var(--slot) * var(--edge) * 2);
+	overflow: clip;
+}
+
+/* Vertical gold line through the dots. --from / --to are in slots, relative to the centre.
+   Ends where the story continues fade out (see .timeline-line in timeline.css; @property is registered there). */
+.experience-line {
+	--fade-length: calc((var(--edge) - 1) * var(--slot));
+	position: absolute;
+	left: 1.25em;
+	width: 1px;
+	top: calc(50% + var(--from) * var(--slot));
+	bottom: calc(50% - var(--to) * var(--slot));
+	background: var(--gold);
+	mask-image: linear-gradient(to bottom,
+		transparent 0,
+		black calc(var(--fade-start) * var(--fade-length)),
+		black calc(100% - var(--fade-end) * var(--fade-length)),
+		transparent 100%);
+	transition: top var(--speed) var(--ease), bottom var(--speed) var(--ease),
+		--fade-start var(--speed) var(--ease), --fade-end var(--speed) var(--ease);
+}
+
+.experience-dates {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.experience-date {
+	--distance: max(var(--pos), calc(var(--pos) * -1)); /* |pos| */
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(calc(-50% + var(--pos) * var(--slot)));
+	opacity: calc(1 - (var(--distance) - 1) * 9);       /* 1 for |pos| <= 1, 0 beyond */
+	transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease), visibility var(--speed);
+}
+
+.experience-date[data-far] {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Dot on the line, date label to its right */
+.experience-date button {
+	display: flex;
+	align-items: center;
+	gap: 0.9em;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.experience-date .timeline-dot {
+	margin: 0 0 0 calc(1.25em - 0.35em);
+}
+
+.experience-date button[aria-current] .timeline-dot {
+	transform: scale(1.5);
+}
+
+.experience-date button[aria-current] .timeline-year,
+.experience-date button:hover .timeline-year {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+/* --- Role cards ----------------------------------------------------------- */
+
+/* Space after the last card, so it too can be scrolled to the middle of the window */
+.experience-cards {
+	list-style: none;
+	padding: 0 0 40vh;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3em;
+}
+
+/* Logo panel on the left, details on the right, like the Profile timeline cards */
+.experience-card {
+	display: grid;
+	grid-template-columns: 30% 1fr;
+	background: #f5f5f5;
+	border: 1px solid var(--gold);
+	color: #222;
+	scroll-snap-align: center;
+	transition: opacity var(--speed) var(--ease);
+}
+
+/* Roles other than the one being read are slightly faded */
+.experience[data-ready] .experience-card:not([data-current]) {
+	opacity: 0.55;
+}
+
+.experience-card-image {
+	background: var(--deep-red);
+	display: grid;
+	place-items: center;
+	min-height: 12em;
+}
+
+.experience-card-image img {
+	width: 70%;
+	height: 5em;
+	object-fit: contain;
+}
+
+.experience-card-text {
+	padding: 1.6em 1.8em 1.8em;
+}
+
+.experience-card h3 {
+	font-size: 1.5em;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	color: var(--deep-red);
+}
+
+.experience-meta {
+	margin: 0.3em 0 1em;
+	font-size: 1.05em;
+	font-style: italic;
+	color: #555;
+}
+
+.experience-meta a {
+	color: var(--deep-red);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.experience-card ul {
+	padding-left: 1.1em;
+}
+
+.experience-card li {
+	margin-bottom: 0.5em;
+	font-size: 1.1em;
+	line-height: 1.5;
+}
+
+.experience-card li::marker {
+	content: "– ";
+	color: var(--gold);
+}
+
+/* Narrow screens: no rail, just the cards; logo above the text */
+@container (max-width: 45em) {
+	.experience-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.experience-rail {
+		display: none;
+	}
+
+	.experience-card {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.experience * {
+		transition: none !important;
+	}
+}
