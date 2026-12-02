@@ -10,7 +10,7 @@
             "name" : "SNN",
             "source" : "https://github.com/BlightedIris/LIF.git",
             "image" : "snn.png",
-            "description" : "A spinking neural network that classifies MNIST handrwitten digits for a CyclonV FPGA."
+            "description" : "A spiking neural network that classifies MNIST handwritten digits for a Cyclone V FPGA."
         },
         {
             "name" : "PTSV",

@@ -1,0 +1,151 @@
+/* Projects page. Markup: components/projects.tsx. Behaviour: scripts/projects.js.
+   Sized like the other sections: 80% of the page, text scales with that width. */
+
+.projects {
+	--gold: hsl(30, 50%, 60%);
+	--deep-red: hsl(353, 47%, 17%);
+
+	width: 80%;
+	margin: 3rem auto 5rem;
+	container-type: inline-size;
+	font-family: var(--serif);
+}
+
+.projects > * {
+	font-size: clamp(1rem, 1.05cqw, 2.2rem);
+}
+
+/* --- Filter bar: gold chips like the timeline's date labels --------------- */
+
+.projects-filter {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.8em;
+	margin-bottom: 2.5em;
+}
+
+.projects-chip {
+	padding: 0.25em 1.1em;
+	font: inherit;
+	font-size: 1.15em;
+	letter-spacing: 0.08em;
+	color: var(--gold);
+	background: transparent;
+	border: 1px solid var(--gold);
+	cursor: pointer;
+	transition: background-color 200ms ease, color 200ms ease;
+}
+
+.projects-chip:hover,
+.projects-chip[aria-pressed="true"] {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+/* --- Cards ----------------------------------------------------------------- */
+
+.projects-grid {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(18em, 1fr));
+	gap: 2em;
+}
+
+.project-card {
+	display: flex;
+	flex-direction: column;
+	background: #f5f5f5;
+	border: 1px solid var(--gold);
+	color: #222;
+	animation: project-in 400ms ease both;
+}
+
+/* Hidden by the filter */
+.project-card[hidden] {
+	display: none;
+}
+
+@keyframes project-in {
+	from { opacity: 0; transform: translateY(0.6em); }
+}
+
+/* Screenshot on top, same shape on every card */
+.project-image {
+	aspect-ratio: 16 / 10;
+	background: var(--deep-red);
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+}
+
+.project-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* No screenshot yet: the name in spaced gold capitals */
+.project-image-placeholder {
+	padding: 0 1em;
+	font-size: 1.4em;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	text-align: center;
+	color: var(--gold);
+}
+
+.project-text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 1.3em 1.5em 1.4em;
+}
+
+.project-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1em;
+	margin-bottom: 0.6em;
+}
+
+.project-heading h3 {
+	font-size: 1.35em;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	color: var(--deep-red);
+}
+
+.project-tag {
+	flex-shrink: 0;
+	padding: 0.05em 0.6em;
+	font-size: 0.85em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--deep-red);
+	border: 1px solid var(--deep-red);
+}
+
+.project-text p {
+	flex: 1; /* pushes the link to the bottom, so links line up across a row */
+	font-size: 1.1em;
+	line-height: 1.5;
+}
+
+.project-link {
+	align-self: flex-start;
+	margin-top: 1em;
+	color: var(--deep-red);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-card {
+		animation: none;
+	}
+}

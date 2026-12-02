@@ -5,6 +5,7 @@ import { P404 } from "./pages/404.tsx";
 import type { VNode } from "preact";
 import { Profile } from "./pages/profile.tsx"
 import { Experience } from "./pages/experience.tsx";
+import { Projects } from "./pages/projects.tsx";
 if (!Bun.env.ROOT_DIR) {
   throw new Error ("ROOT_DIR environment variable not set!")
 }
@@ -30,7 +31,7 @@ async function serve_page(page: string) {
 		"home" : < Index />,
 		"profile" : < Profile />,
 		"experience" : < Experience />,
-		// "projects" : < Projects />,
+		"projects" : < Projects />,
 	}
 	if (item[page] == null) {
 		return html_response(< P404 />, 404)
