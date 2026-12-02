@@ -1,28 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap");
+
 * {
 	margin: 0px;
 }
 
 body {
-	background-color: hsl(0, 0%, 3%);
+	--serif: "EB Garamond", "Times New Roman", Times, "Liberation Serif", serif;
+	font-family: var(--serif);
+	background-color: hsl(353, 47%, 17%); /* deep red, same as the background canvas, so nothing black shows when scrolling */
 	color: hsl(0, 0%, 100%);
 }
 
 .header {
-	--logo-size: min(600px, 60svh, 85vw);
+	--logo-size: min(340px, 34svh, 50vw);
+	/* The same gap above and below the logo, sized so the name starts at the middle of the screen:
+	   navbar + gap + logo + gap = 50svh. Never smaller than 2svh on short screens. */
+	--logo-gap: max(2svh, calc((50svh - var(--navbar-height) - var(--logo-size)) / 2));
 
 	box-sizing: border-box;
 	min-height: 100vh;
 	min-height: 100svh;
-	padding: 4svh 0;
+	padding: calc(var(--navbar-height) + var(--logo-gap)) 0 4svh;
 
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
+	justify-content: flex-start;
 	text-align: center;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--serif);
 	overflow-y: hidden;
-	top: -40px;
 }
 
 #background {
@@ -37,60 +43,69 @@ body {
 	overflow-y: hidden;
 }
 
+.header .name {
+	font-size: clamp(1.8rem, 5svh, 3.5rem);
+	font-weight: 400;
+	letter-spacing: 0.12em;
+	margin-right: -0.12em; /* keeps it centred despite the trailing letter-spacing */
+	margin-bottom: 1.5svh;
+}
+
 .header .subheader h2 {
-	font-size: clamp(1.25rem, 3.5svh, 2.5rem);
-	margin-bottom: 2svh;
+	font-size: clamp(1.1rem, 3svh, 2rem);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.3em;
+	margin-right: -0.3em; /* letter-spacing adds space after the last letter; this keeps it centred */
+}
+
+/* Thin gold rule between the subheading and the contacts */
+.header .subheader::after {
+	content: "";
+	display: block;
+	width: 100%; /* .subheader shrinks to fit the heading, so this matches its width */
+	height: 1px;
+	margin: 1.2svh auto 1.4svh;
+	background: hsl(30, 50%, 60%);
 }
 
 .header .info p {
-	font-size: clamp(0.9rem, 2svh, 1.25rem);
-	line-height: 1.6;
+	font-size: clamp(1.1rem, 2.6svh, 1.6rem);
+	letter-spacing: 0.06em;
+	line-height: 1.7;
+}
+
+.header .info .contact {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
+}
+
+.header .info .icon {
+	width: 1.1em;
+	height: 1.1em;
+	flex-shrink: 0;
 }
 
 .logo {
 	width: var(--logo-size);
 	aspect-ratio: 1;
-	position: relative;
-	margin-bottom: 40px;
+	margin-bottom: var(--logo-gap);
 }
 
 .logo img {
-	position: absolute;
-	inset: 15%;
-	width: 70%;
-	height: 70%;
-}
-
-.logo .ring {
-	position: absolute;
-	inset: 0;
-	overflow: visible;
-	animation: spin 60s linear infinite;
-}
-
-.logo .ring text {
-	font-size: 9px;
-	font-family: Arial, Helvetica, sans-serif;
-	fill: hsl(0, 0%, 100%);
-}
-
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-.name {
-	font-size: 4vw;
-	font-family: Arial, Helvetica, sans-serif;
-	margin-top: 40px;
-}
-
-.section {
-	background-color: hsl(353, 47%, 17%);
+	width: 100%;
+	height: 100%;
+	display: block;
 }
 
 /* Wrapper for normal pages: starts the content below the floating navbar. */
 .page {
 	padding-top: var(--navbar-height);
 }
+
+.section {
+	background-color: hsl(353, 47%, 17%);
+}
+

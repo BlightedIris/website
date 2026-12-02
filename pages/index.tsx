@@ -1,4 +1,3 @@
-import { readdirSync } from "fs";
 import { HeaderComponent } from "../components/header"
 import { join } from "path"
 import { get_json } from "../utils/json";
@@ -9,8 +8,6 @@ export function Index() {
 		throw new Error("ROOT_DIR environment variable not set!")
 	}
 	const id = get_json(join("data", "id.json"));
-	const companies = readdirSync(join(Bun.env.ROOT_DIR, "data", "companies"));
-	const projects = readdirSync(join(Bun.env.ROOT_DIR, "data", "projects"));
 	return (
 		<html>
 			<head>
