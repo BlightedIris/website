@@ -6,17 +6,17 @@
     },
     "roles" : [
         {
-            "name" : "Software Developer in test",
+            "name" : "Software Developer in Test",
             "service_start" : "Sep. 2023",
             "service_end" : "Nov. 2024",
             "functions" : [
-                "Worked on a testing codebase in python while being instrumental in a large scale refactor that reduced the codebase size by 15%, made it more maintainable and faster.",
-                "Trained on how to build distributed computing for large scale testing infrastructure using OpenFOG, the LAMP stack with an underlying SQL database for orchestration, result gathering, image recovery and hardware tracking. All with an exposed API available to the software developers to build tests with."
+                "Worked on a testing codebase in Python while being instrumental in a large scale refactor that reduced the codebase size by 15%, made it more maintainable and faster.",
+                "Trained on how to build distributed computing for large scale testing infrastructure using FOG Project, the LAMP stack with an underlying SQL database for orchestration, result gathering, image recovery and hardware tracking. All with an exposed API available to the software developers to build tests with."
             ]
         },
         {
             "name" : "Q.A. Engineering Intern",
-            "service_start" : "Jul 2022",
+            "service_start" : "Jul. 2022",
             "service_end" : "Sep. 2023",
             "functions" : [
                 "Collected high precision measurements of analog hardware using industry standard Audio Precision equipment.",

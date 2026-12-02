@@ -1,7 +1,7 @@
 {
     "scale": [
         "I know the basics.",
-        "I know the basics and used it a bit.",
+        "I know the basics and have used it a bit.",
         "I know the basics and have used it for a project.",
         "I can use it.",
         "I am proficient in it."
@@ -22,7 +22,7 @@
                 { "name": "Preact/React", "level": 4 },
                 { "name": "SystemVerilog", "level": 4 },
                 { "name": "Rust", "level": 2 },
-                { "name": "GO", "level": 3 },
+                { "name": "Go", "level": 3 },
                 { "name": "gRPC", "level": 3 }
             ]
         },
@@ -30,10 +30,10 @@
             "name": "Software Architecture",
             "item": [
                 { "name": "Database Design", "level": 3 },
-                { "name": "Systems architecture", "level": 4 },
+                { "name": "Systems Architecture", "level": 4 },
                 { "name": "SSR & CSR", "level": 4 },
                 { "name": "Spiking Neural Networks", "level": 4 },
-                { "name": "API design", "level": 4 },
+                { "name": "API Design", "level": 4 },
                 { "name": "In Memory Compute", "level": 3 }
             ]
         },
@@ -44,7 +44,7 @@
                 { "name": "Ableton", "level": 5 },
                 { "name": "Reaper", "level": 4 },
                 { "name": "Bitwig", "level": 4 },
-                { "name": "Pro-Tools", "level": 3 }
+                { "name": "Pro Tools", "level": 3 }
             ]
         }
     ]

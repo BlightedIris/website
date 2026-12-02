@@ -27,7 +27,7 @@
         {
             "name" : "Ponggers",
             "source" : "https://github.com/BlightedIris/ponggers2.git",
-            "image" : "pongers.png",
+            "image" : "ponggers.png",
             "description" : "My first python project. An emulation of the classic game Pong."
         }
     ]

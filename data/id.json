@@ -36,7 +36,7 @@
 	"description": "Generalist with particular interest and expertise in systems engineering.",
 	"professional": {
 		"title": "Professional Description",
-		"text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+		"text": "I tend to look at the bigger picture. I like to use systems to increase efficiency and ergonomics in my work. I thrive in environments in which systematised solutions to complex problems are prioritised. Making large automation systems, pipelines, and flexible testing environments are things I do well and enjoy doing. I tend to consider long time horizons when coming up with a solution to a problem but I am also quite pragmatic when engineering something. I love creating tools and helping people. I thrive in collaboration and discussion and working with my peers is something I prize very highly and enjoy the most."
 	},
 	"story": [
 		{
@@ -45,14 +45,14 @@
 			"image": "/data/images/story/caustic-modular.webp",
 			"imageAlt": "Caustic 3's modular synth, patched with cables",
 			"imageFit": "cover",
-			"cardDetailedText": "At age 13 I discovered electronic music and started exploring. Tweaking knobs and patching cables into Caustic3's modular synth, I slowly became obsessed. The enjoyment I derived from this made me later get into signals and electronics. I still make music to this day."
+			"cardDetailedText": "At age 13 I discovered electronic music and started exploring. Tweaking knobs and patching cables into Caustic 3's modular synth, I slowly became obsessed. The enjoyment I derived from this made me later get into signals and electronics. I still make music to this day."
 		},
 		{
 			"title": "2016",
 			"cardTitle": "Particle Physics",
 			"image": "/data/images/story/lip.png",
 			"imageAlt": "LIP logo",
-			"cardDetailedText": "At 16 I joined a Particle Physics summer program in the <a href='https://www.lip.pt/?section=home&page=homepage'>LIP Institute</a>, simply because I loved signals and physics. It informed me of how much I enjoyed physics, but that there might be something else that I enjoy more: Electronics! This was one of the coolest things I had participated in and I treasure the memories of this time."
+			"cardDetailedText": "At 16 I joined a Particle Physics summer program at the <a href='https://www.lip.pt/?section=home&page=homepage'>LIP Institute</a>, simply because I loved signals and physics. It informed me of how much I enjoyed physics, but that there might be something else that I enjoy more: Electronics! This was one of the coolest things I had participated in and I treasure the memories of this time."
 		},
 		{
 			"title": "2017",
@@ -73,7 +73,7 @@
 			"cardTitle": "Focusrite",
 			"image": "/data/images/story/focusrite.png",
 			"imageAlt": "Focusrite logo",
-			"cardDetailedText": "This was a dream come true. I made it to one of the largest music technology companies in the world and I started exploring the field of QA. I quickly got good at it and by the middle of it I was already helping other interns and guiding them. Eventually I was trusted with learning some of the secrets of the company: the automation rig! This was when I started dabbling in software and in only two months of learning python, I was hired as a software developer in test."
+			"cardDetailedText": "This was a dream come true. I made it to one of the largest music technology companies in the world and I started exploring the field of QA. I quickly got good at it and by the middle of it I was already helping other interns and guiding them. Eventually I was trusted with learning some of the secrets of the company: the automation rig! This was when I started dabbling in software and in only two months of learning Python, I was hired as a software developer in test."
 		},
 		{
 			"title": "2024",
