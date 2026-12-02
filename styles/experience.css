@@ -16,7 +16,7 @@ html:has(.experience) .page {
 
 .professional {
 	margin-top: 2.5rem;
-	padding: 2.4rem max(10%, calc((100% - 60ch) / 2)) 2.6rem;
+	padding: 2.4rem 25% 2.6rem; /* text keeps to the middle half of the page */
 	background: hsl(30, 50%, 60%);
 	color: hsl(353, 47%, 17%);
 	font-family: var(--serif);
@@ -37,6 +37,13 @@ html:has(.experience) .page {
 	font-style: italic;
 	font-weight: 450;
 	line-height: 1.5;
+}
+
+/* On narrow screens half the width is too tight, so let the text use more of it. */
+@media (max-width: 700px) {
+	.professional {
+		padding-inline: 8%;
+	}
 }
 
 .experience {
