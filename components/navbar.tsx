@@ -8,6 +8,7 @@ const LINKS = [
 	{ href: "/profile", label: "Profile" },
 	{ href: "/experience", label: "Experience" },
 	{ href: "/projects", label: "Projects" },
+	{ href: "/contact", label: "Contact" },
 ];
 
 // current: the href of the page being shown, so its link is marked (underlined) as the current page.

@@ -1,0 +1,92 @@
+/* Contact page: a single form in the middle half of the page, in the site's gold and deep red. */
+
+.contact {
+	--gold: hsl(30, 50%, 60%);
+	--deep-red: hsl(353, 47%, 17%);
+
+	width: min(50%, 40rem);
+	margin: 4rem auto 5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.4rem;
+	font-family: var(--serif);
+	font-size: clamp(1.1rem, 1.2vw, 1.6rem);
+	color: var(--gold);
+}
+
+.contact h2 {
+	text-align: center;
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	margin: 0 -0.25em 0.5rem 0; /* keeps it centred despite the trailing letter-spacing */
+}
+
+.contact label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+	letter-spacing: 0.04em;
+}
+
+.contact input,
+.contact textarea {
+	font: inherit;
+	padding: 0.5em 0.7em;
+	color: var(--deep-red);
+	background: hsl(30, 50%, 88%);
+	border: 1px solid var(--gold);
+	border-radius: 0;
+}
+
+.contact textarea {
+	resize: vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+	outline: 2px solid var(--gold);
+	outline-offset: 2px;
+}
+
+.contact button {
+	align-self: center;
+	padding: 0.35em 2em;
+	font: inherit;
+	letter-spacing: 0.08em;
+	color: var(--gold);
+	background: transparent;
+	border: 1px solid var(--gold);
+	cursor: pointer;
+	transition: background-color 200ms ease, color 200ms ease;
+}
+
+.contact button:hover {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+@media (max-width: 700px) {
+	.contact {
+		width: 88%;
+	}
+}
+
+/* Result of the last submission, shown above the form */
+.contact-notice {
+	margin: 0;
+	padding: 0.6em 1em;
+	text-align: center;
+	border: 1px solid var(--gold);
+}
+
+.contact-notice.sent {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+/* The honeypot field: off-screen rather than display:none, since some bots skip fields that are display:none */
+.contact-trap {
+	position: absolute;
+	left: -9999px;
+}

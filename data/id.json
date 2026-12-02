@@ -3,10 +3,6 @@
 	"subheading": "Audio, Code & FPGA",
 	"contacts": [
 		{
-			"type": "email",
-			"value": "ricardo.al.carvalho@proton.me"
-		},
-		{
 			"type": "github",
 			"value": "BlightedIris"
 		},

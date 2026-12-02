@@ -6,6 +6,8 @@ import type { VNode } from "preact";
 import { Profile } from "./pages/profile.tsx"
 import { Experience } from "./pages/experience.tsx";
 import { Projects } from "./pages/projects.tsx";
+import { Contact } from "./pages/contact.tsx";
+import { handle_contact } from "./utils/contact.ts";
 if (!Bun.env.ROOT_DIR) {
   throw new Error ("ROOT_DIR environment variable not set!")
 }
@@ -40,8 +42,8 @@ async function serve_page(page: string) {
 }
 
 const server =  Bun.serve({
-  port: 3000,
-  
+  port: Number(Bun.env.PORT || 3000),
+  hostname: "0.0.0.0",
   routes: {
     "/": () =>  serve_page("home"),
     "/data/images/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, decodeURIComponent(new URL(req.url).pathname)))), // Bun sets the right image type from the extension
@@ -49,7 +51,14 @@ const server =  Bun.serve({
     "/scripts/*": (req) => new Response(Bun.file(join(Bun.env.ROOT_DIR, new URL(req.url).pathname)), {"headers" : {"Content-Type" : "application/javascript"}}),
 	"/profile": () => serve_page("profile"),
 	"/experience" : () => serve_page("experience"),
-	"/projects": () => serve_page("projects")
+	"/projects": () => serve_page("projects"),
+	"/contact": {
+		// Show the form, plus the result of the last submission if there was one (?status=sent etc.)
+		GET: (req) => html_response(< Contact status={new URL(req.url).searchParams.get("status")} />),
+		// Receive the form, send the email, then redirect back to the page. Redirecting (instead of
+		// answering the POST with a page) means refreshing the result page doesn't send the email again.
+		POST: async (req) => Response.redirect(`/contact?status=${await handle_contact(req)}`, 303),
+	},
      }
     
 });
