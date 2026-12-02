@@ -1,0 +1,274 @@
+/* Story timeline. Markup: components/timeline.tsx. Behaviour: scripts/timeline.js.
+   Every date and card has --pos = its distance from the current item (-1 = previous, 0 = current, 1 = next).
+   Positions, visibility and the slide animation all come from that one number. */
+
+/* Registered so the fades can animate smoothly instead of popping on and off */
+@property --fade-start { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --fade-end { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.timeline {
+	--gold: hsl(30, 50%, 60%);
+	--deep-red: hsl(353, 47%, 17%);
+	--speed: 450ms;
+	--ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+	/* 80% of the page, and everything inside scales with it (so it isn't tiny on a 4K screen).
+	   "cqw" = 1% of the timeline's width, thanks to container-type below. */
+	width: 80%;
+	margin: 2rem auto 4rem;
+	container-type: inline-size;
+	font-family: var(--serif);
+	outline: none;
+}
+
+/* Text size grows with the timeline's width; every size below is in em, so it all scales together. */
+.timeline > * {
+	--slot: 20cqw;                                   /* distance between neighbouring dates */
+	--edge: 2;                                       /* how far (in slots) the line runs out when there's more; keep in sync with EDGE in the JS */
+	--card-width: max(54cqw, min(18em, 100cqw));     /* never narrower than ~18em, unless the screen is */
+	--card-step: calc(var(--card-width) + 3cqw);     /* distance between neighbouring cards */
+	font-size: clamp(1rem, 1.05cqw, 2.2rem);
+}
+
+/* --- Dates row ------------------------------------------------------------ */
+
+.timeline-track {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75em;
+}
+
+.timeline-stage {
+	position: relative;
+	overflow: clip; /* hidden dates further away are still laid out off to the side; don't let them widen the page */
+	width: calc(var(--slot) * var(--edge) * 2);
+	height: 5.5em;
+}
+
+/* The gold line runs through the dots. --from / --to are in slots, relative to the centre.
+   Where the story continues past the visible dates (--fade-start / --fade-end = 1), that end of the
+   line reaches further out and fades to nothing, so it reads as "this goes on". */
+.timeline-line {
+	--fade-length: calc((var(--edge) - 1) * var(--slot));
+	position: absolute;
+	top: 1.1em;
+	height: 1px;
+	left: calc(50% + var(--from) * var(--slot));
+	right: calc(50% - var(--to) * var(--slot));
+	background: var(--gold);
+	mask-image: linear-gradient(to right,
+		transparent 0,
+		black calc(var(--fade-start) * var(--fade-length)),
+		black calc(100% - var(--fade-end) * var(--fade-length)),
+		transparent 100%);
+	transition: left var(--speed) var(--ease), right var(--speed) var(--ease),
+		--fade-start var(--speed) var(--ease), --fade-end var(--speed) var(--ease);
+}
+
+.timeline-dates {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.timeline-date {
+	--distance: max(var(--pos), calc(var(--pos) * -1)); /* |pos| */
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(calc(-50% + var(--pos) * var(--slot)));
+	opacity: calc(1 - (var(--distance) - 1) * 9);       /* 1 for |pos| <= 1, 0 beyond */
+	transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease), visibility var(--speed);
+}
+
+/* Dates and cards more than one step away: invisible and unclickable */
+.timeline-date[data-far],
+.timeline-card[data-far] {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.timeline-date button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.9em;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.timeline-dot {
+	width: 0.7em;
+	height: 0.7em;
+	margin-top: calc(1.1em - 0.35em);
+	border-radius: 50%;
+	background: var(--gold);
+	transition: transform var(--speed) var(--ease);
+}
+
+.timeline-year {
+	padding: 0.15em 0.9em;
+	font-size: 1.15em;
+	letter-spacing: 0.08em;
+	color: var(--gold);
+	border: 1px solid var(--gold);
+	transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+
+/* Current date: bigger dot, filled label */
+.timeline-date button[aria-current] .timeline-dot {
+	transform: scale(1.5);
+}
+
+.timeline-date button[aria-current] .timeline-year {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+.timeline-date button:hover .timeline-year {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+/* --- Arrow buttons -------------------------------------------------------- */
+
+.timeline-arrow {
+	font: inherit;
+	display: grid;
+	place-items: center;
+	width: 2.5em;
+	height: 2.5em;
+	margin-bottom: 3.3em; /* line them up with the line, not the middle of the row */
+	padding: 0;
+	border: 1px solid var(--gold);
+	background: transparent;
+	color: var(--gold);
+	cursor: pointer;
+	transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Keep the space when hidden, so the dates don't jump sideways */
+.timeline-arrow[hidden] {
+	display: grid;
+	visibility: hidden;
+}
+
+.timeline-arrow:hover {
+	background: var(--gold);
+	color: var(--deep-red);
+}
+
+.timeline-arrow svg {
+	width: 1.2em;
+	height: 1.2em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: square;
+	stroke-linejoin: miter;
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+
+/* All cards share one grid cell, so the row is as tall as the tallest card, and every card stretches to that height. Cards are faded out towards the edges. */
+.timeline-cards {
+	display: grid;
+	list-style: none;
+	padding: 0;
+	margin: 1.5em 0 0;
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.timeline-card {
+	--distance: max(var(--pos), calc(var(--pos) * -1));
+	grid-area: 1 / 1;
+	justify-self: center;
+	align-self: stretch; /* every card as tall as the tallest one, so they line up while sliding */
+	width: var(--card-width);
+	transform: translateX(calc(var(--pos) * var(--card-step)));
+	opacity: calc(1 - var(--distance) * 0.55);         /* current 1, neighbours 0.45, beyond 0 */
+	transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease), visibility var(--speed);
+	cursor: pointer;
+}
+
+.timeline-card[data-current] {
+	cursor: auto;
+}
+
+/* Card: image panel on the left, text on the right */
+.timeline-card-body {
+	box-sizing: border-box;
+	height: 100%;
+	display: grid;
+	grid-template-columns: 40% 1fr;
+	background: #f5f5f5;
+	border: 1px solid var(--gold);
+	color: #222;
+	text-align: left;
+}
+
+.timeline-card-text {
+	padding: 1.4em 1.6em;
+}
+
+/* Cards without an image use the full width for text */
+.timeline-card-text:only-child {
+	grid-column: 1 / -1;
+}
+
+/* Image panel: same width on every card, runs the full height of the card, on the site's deep red */
+.timeline-card-image {
+	min-height: 14em;
+	background: var(--deep-red);
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+}
+
+.timeline-card-image img {
+	display: block;
+}
+
+/* Logos: centred, each scaled to fit the same box, so they look consistent */
+.timeline-card-image.contain img {
+	width: 70%;
+	height: 6em;
+	object-fit: contain;
+}
+
+/* Photos and screenshots: fill the whole panel */
+.timeline-card-image.cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.timeline-card-body h3 {
+	margin-bottom: 0.7em;
+	font-size: 1.35em;
+	font-weight: 500;
+	letter-spacing: 0.03em;
+	color: var(--deep-red);
+}
+
+.timeline-card-body p {
+	font-size: 1.1em;
+	line-height: 1.55;
+}
+
+.timeline-card-body a {
+	color: var(--deep-red);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.timeline * {
+		transition: none !important;
+	}
+}

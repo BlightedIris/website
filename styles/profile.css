@@ -7,10 +7,21 @@
 	text-align: center;
 }
 
+/* The "Generalist..." statement: large italic line on a full-width gold band (like the skills section).
+   The side padding keeps the text about 32 characters wide, centred, while the band runs edge to edge. */
 .description {
-	margin-top: 20px;
-	margin-bottom: 20px;
+	margin: 2.5rem 0 1rem;
+	padding: 1.1em max(10%, calc((100% - 32ch) / 2));
+	font-size: clamp(1.8rem, 3.6vw, 3rem);
+	font-style: italic;
+	font-weight: 450; /* just above regular: a little extra contrast on the gold, without looking bold */
+	line-height: 1.3;
+	letter-spacing: 0.01em;
+	text-align: center;
+	color: hsl(353, 47%, 17%);
+	background: hsl(30, 50%, 60%);
 }
+
 
 .story {
 	font-size: 1.2cap;

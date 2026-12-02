@@ -33,41 +33,56 @@
 			"experience": "1 year"
 		}
 	],
-	"description": "Generalist with particular interest and expertise in systems engeneering.",
+	"description": "Generalist with particular interest and expertise in systems engineering.",
 	"story": [
 		{
 			"title": "2013",
 			"cardTitle": "Discovering Sound",
+			"image": "/data/images/story/caustic-modular.webp",
+			"imageAlt": "Caustic 3's modular synth, patched with cables",
+			"imageFit": "cover",
 			"cardDetailedText": "At age 13 I discovered electronic music and started exploring. Tweaking knobs and patching cables into Caustic3's modular synth, I slowly became obsessed. The enjoyment I derived from this made me later get into signals and electronics. I still make music to this day."
 		},
 		{
 			"title": "2016",
 			"cardTitle": "Particle Physics",
-			"cardDetailedText": "At 16 I joined a Particle Physics summer program in the <a href='https://www.lip.pt/?section=home&page=homepage'>LIP Institute</a>, simply because I loved signals and physics. It informed me of how much I enjoyed physics, but that might be something else that I enjoy more: Electronics! This was one of the coolest things I had participated and I treasure the memories of this time."
+			"image": "/data/images/story/lip.png",
+			"imageAlt": "LIP logo",
+			"cardDetailedText": "At 16 I joined a Particle Physics summer program in the <a href='https://www.lip.pt/?section=home&page=homepage'>LIP Institute</a>, simply because I loved signals and physics. It informed me of how much I enjoyed physics, but that there might be something else that I enjoy more: Electronics! This was one of the coolest things I had participated in and I treasure the memories of this time."
 		},
 		{
 			"title": "2017",
 			"cardTitle": "Electronics Engineering",
-			"cardDetailedText": "The following year I joined the Electronic Engenieering degree at <a href='https://www.ulisboa.pt/en/unidade-organica/instituto-superior-tecnico' but in the end I decided to move to England instead to study Music Technology."
+			"image": "/data/images/story/ist.png",
+			"imageAlt": "Instituto Superior Técnico logo",
+			"cardDetailedText": "The following year I joined the Electronics Engineering degree at <a href='https://www.ulisboa.pt/en/unidade-organica/instituto-superior-tecnico'>Instituto Superior Técnico</a>, but in the end I decided to move to England instead to study Music Technology."
 		},
 		{
 			"title": "2019",
-			"cardTitle": "Music Technlogy",
+			"cardTitle": "Music Technology",
+			"image": "/data/images/story/coventry.png",
+			"imageAlt": "Coventry University logo",
 			"cardDetailedText": "I started and finished my degree at Coventry University with ease. At this point I had been doing music and sound design for over 6 years so I was breezing through. It was at this point I started aiming higher and decided I would try to make it into a big company in the field."
 		},
 		{
 			"title": "2022",
 			"cardTitle": "Focusrite",
-			"cardDetailedText": "This was a dream come true. I made it to one of the largest music technology companies in the world and I started exploring the field of QA. I quickly got good at it and by the middle of it I was already helping other interns and guiding them. Eventually I was trusted with learning some of the secrets of the company: the automation rig!. This was when I started dabling into software and in only two months of learning python, I was hired as a software developer in test."
+			"image": "/data/images/story/focusrite.png",
+			"imageAlt": "Focusrite logo",
+			"cardDetailedText": "This was a dream come true. I made it to one of the largest music technology companies in the world and I started exploring the field of QA. I quickly got good at it and by the middle of it I was already helping other interns and guiding them. Eventually I was trusted with learning some of the secrets of the company: the automation rig! This was when I started dabbling in software and in only two months of learning python, I was hired as a software developer in test."
 		},
 		{
 			"title": "2024",
 			"cardTitle": "Carallon",
-			"cardDetailedText": "Eventually I moved on to Carallon, a forward looking company in the lighting and video processing world. I had the pleasure of working with companies such as Brompton and Pharos. This is where I started my FPGA journey!"
+			"image": "/data/images/story/carallon.png",
+			"imageAlt": "Carallon logo",
+			"cardDetailedText": "Eventually I moved on to Carallon, a forward-looking company in the lighting and video processing world. I had the pleasure of working with companies such as Brompton and Pharos. This is where I started my FPGA journey!"
 		},
 		{
-			"title": "2017",
+			"title": "2027",
 			"cardTitle": "Back Home",
+			"image": "/data/images/story/portugal.png",
+			"imageAlt": "Flag of Portugal",
 			"cardDetailedText": "I am now starting a new step in my life. As everything moves in cycles, this year I will be joining the same Electronics Engineering degree I left in 2017. I have decided that my path from now on will be to be a full stack engineer and I will dedicate my time to designing chips, making boards, and developing software!"
 		}
 	]
