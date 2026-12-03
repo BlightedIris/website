@@ -60,7 +60,18 @@
 	background: #f5f5f5;
 	border: 1px solid var(--gold);
 	color: #222;
-	animation: project-in 400ms ease both;
+	/* "backwards", not "both": once the fade-in is over it lets go of transform, so the hover lift can use it */
+	animation: project-in 400ms ease backwards;
+	/* At rest the card sits on the ground: the same shadow as the gold bands, squashed to nothing */
+	box-shadow: 0 0 0 0 hsl(353, 38%, 30%), 0 0 0 0 hsl(353, 60%, 6%, 0);
+	transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+/* Hovered (or tabbed into): the card rises off the page like the gold bands, with the same strip and shadow under it */
+.project-card:hover,
+.project-card:focus-within {
+	transform: translateY(calc(-1 * var(--gold-band-lip)));
+	box-shadow: var(--gold-band-shadow);
 }
 
 /* Hidden by the filter */
@@ -144,6 +155,7 @@
 	text-underline-offset: 0.15em;
 }
 
+/* Reduced motion: no fade-in when filtering. The hover lift still animates: it's small and only follows the pointer. */
 @media (prefers-reduced-motion: reduce) {
 	.project-card {
 		animation: none;
