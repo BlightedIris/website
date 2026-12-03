@@ -1,34 +1,18 @@
 /* Skills section. Markup: components/skills.tsx.
-   A full-width band in a slightly lighter red; the content inside is 80% of the page (like the timeline),
+   The content is 80% of the page (like the timeline),
    and text scales with that width ("cqw" = 1% of the content width). */
 
 .skills {
 	--gold: hsl(30, 50%, 60%);
 	--deep-red: hsl(353, 47%, 17%);
-	--band: hsl(353, 38%, 23%); /* a slightly lighter red than the page, to set the section apart */
 
-	margin-top: 3rem;
-	padding: 4.5rem 10% 5rem;
-	background: var(--band);
+	padding: 0 10%; /* its heading is a gold band on the Profile page, above this section */
 	container-type: inline-size;
 	font-family: var(--serif);
 }
 
 .skills > * {
 	font-size: clamp(1rem, 1.05cqw, 2.2rem);
-}
-
-/* Section heading: large spaced gold capitals */
-.skills-title {
-	margin-bottom: 1.2em;
-	font-size: clamp(2.2rem, 3.6cqw, 6rem);
-	font-weight: 400;
-	text-transform: uppercase;
-	letter-spacing: 0.25em;
-	margin-right: -0.25em; /* keeps it centred despite the trailing letter-spacing */
-	line-height: 1;
-	text-align: center;
-	color: var(--gold);
 }
 
 /* Three cards side by side, equal width and height. Stacks on narrow screens. */

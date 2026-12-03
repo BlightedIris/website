@@ -6,7 +6,6 @@ export function NavbarStyle() {
 const LINKS = [
 	{ href: "/", label: "Home" },
 	{ href: "/profile", label: "Profile" },
-	{ href: "/experience", label: "Experience" },
 	{ href: "/projects", label: "Projects" },
 	{ href: "/contact", label: "Contact" },
 ];

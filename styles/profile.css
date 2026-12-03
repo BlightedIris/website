@@ -1,16 +1,7 @@
-.profile {
-	width: 70vw;
-	display: flexbox;
-	justify-content: center;
-	justify-self: center;
-	background-color: hsl(0, 0%, 3%);
-	text-align: center;
-}
-
 /* The "Generalist..." statement: large italic line on a full-width gold band (like the skills section).
    The side padding keeps the text about 32 characters wide, centred, while the band runs edge to edge. */
 .description {
-	margin: 2.5rem 0 1rem;
+	margin: 2.5rem 0 0;
 	padding: 1.1em max(10%, calc((100% - 32ch) / 2));
 	font-size: clamp(1.8rem, 3.6vw, 3rem);
 	font-style: italic;
@@ -20,9 +11,30 @@
 	text-align: center;
 	color: hsl(353, 47%, 17%);
 	background: hsl(30, 50%, 60%);
+	box-shadow: var(--gold-band-shadow); /* not raised (no z-index), so the shadow stays behind the content that follows */
+	text-shadow: var(--band-text-shadow); /* letters hovering above the band, like the section headings */
 }
 
 
 .story {
 	font-size: 1.2cap;
+}
+
+/* Section headings on a full-width gold band (Professional Description, Skills, Personal Journey),
+   with the band's drop shadow and the letters hovering above it. */
+.band-title {
+	margin: var(--section-gap) 0 calc(var(--section-gap) + var(--gold-band-lip)); /* the same visible space above and below (below counts from the strip) */
+	font-family: var(--serif);
+	text-shadow: var(--band-text-shadow);
+	font-size: min(clamp(2.2rem, 2.9vw, 4.8rem), 6.5vw); /* matches the Career heading; the vw cap keeps "PROFESSIONAL" on narrow phones */
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.25em;
+	padding-left: 0.25em; /* balances the trailing letter-spacing to keep it centred (a negative margin would overflow the page) */
+	line-height: 1;
+	text-align: center;
+	padding-block: 0.9em;
+	color: hsl(353, 47%, 17%);
+	background: hsl(30, 50%, 60%);
+	box-shadow: var(--gold-band-shadow); /* not raised (no z-index), so the shadow stays behind the content that follows */
 }

@@ -38,8 +38,6 @@ export function SkillsComponent({ skills }: { skills: Skills }) {
 	const max = skills.scale.length
 	return (
 		<section class="skills">
-			<h2 class="skills-title">Skills</h2>
-
 			<div class="skills-grid">
 				{skills.categories.map((category) => (
 					<div class="skills-card">
