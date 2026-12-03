@@ -5,6 +5,11 @@ interface Contact {
 
 const stroke = { fill: "none", stroke: "currentColor", "stroke-width": 1.5, "stroke-linecap": "square", "stroke-linejoin": "miter" } as const;
 
+// Contacts that can be clicked: the address to open for a given value.
+const LINKS: Record<string, (value: string) => string> = {
+    github: (user) => `https://github.com/${encodeURIComponent(user)}`,
+};
+
 const ICONS: Record<string, preact.JSX.Element> = {
     github: (
         <svg class="icon" viewBox="0 0 16 16" fill="currentColor">
@@ -34,12 +39,17 @@ export function HeaderComponent({ id }: { id: any }) {
                 <h2>{id["subheading"]}</h2>
             </div>
             <div class="info">
-                {id["contacts"].map((contact: Contact, _: number) => (
-                <p class="contact" title={contact["type"]}>
-                    {ICONS[contact["type"]] ?? contact["type"]}
-                    <span>{contact["value"]}</span>
-                </p>
-                ))}
+                {id["contacts"].map((contact: Contact, _: number) => {
+                    const icon = ICONS[contact["type"]] ?? contact["type"];
+                    const link = LINKS[contact["type"]];
+                    return (
+                    <p class="contact" title={contact["type"]}>
+                        {link
+                            ? <a href={link(contact["value"])} target="_blank" rel="noopener noreferrer">{icon}<span>{contact["value"]}</span></a>
+                            : <>{icon}<span>{contact["value"]}</span></>}
+                    </p>
+                    );
+                })}
             </div>
           </div>
         </div>

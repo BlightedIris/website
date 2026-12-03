@@ -95,6 +95,22 @@ body {
 	gap: 0.6em;
 }
 
+/* Linked contacts (e.g. GitHub): look like the others, with a white underline on hover */
+.header .info .contact a {
+	display: inherit;
+	align-items: inherit;
+	gap: inherit;
+	color: inherit;
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: border-color 0.3s ease;
+}
+
+.header .info .contact a:hover,
+.header .info .contact a:focus-visible {
+	border-bottom-color: currentColor; /* white, like the text */
+}
+
 .header .info .icon {
 	width: 1.1em;
 	height: 1.1em;
