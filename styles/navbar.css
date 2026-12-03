@@ -15,7 +15,7 @@
 	box-sizing: border-box;
 	padding: 0px;
 	font-family: var(--serif, "EB Garamond", "Times New Roman", serif);
-	font-size: 1.5rem;
+	font-size: min(1.5rem, 4vw); /* shrinks on phones so all the links fit on one line */
 	letter-spacing: 0.04em;
 	display: flex;
 	justify-content: center;

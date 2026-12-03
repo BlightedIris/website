@@ -17,8 +17,10 @@ export function Index() {
 			</head>
 			<body>
 				<canvas id="background"></canvas>
-				<Navbar current="/" />
-				<HeaderComponent id={id} />
+				<div class="home">
+					<Navbar current="/" />
+					<HeaderComponent id={id} />
+				</div>
 			</body>
 		</html>
 

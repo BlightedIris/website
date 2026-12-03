@@ -11,24 +11,37 @@ body {
 	color: hsl(0, 0%, 100%);
 }
 
-.header {
+/* Home page: the navbar and the header form one block, centred vertically in the window.
+   Taller than the window (short screens), it just starts at the top and scrolls. */
+.home {
 	--logo-size: min(340px, 34svh, 50vw);
-	/* The same gap above and below the logo, sized so the name starts at the middle of the screen:
-	   navbar + gap + logo + gap = 50svh. Never smaller than 2svh on short screens. */
-	--logo-gap: max(2svh, calc((50svh - var(--navbar-height) - var(--logo-size)) / 2));
+	--logo-gap: 5svh; /* the same gap above and below the logo */
 
 	box-sizing: border-box;
 	min-height: 100vh;
 	min-height: 100svh;
-	padding: calc(var(--navbar-height) + var(--logo-gap)) 0 4svh;
+	padding: 3svh 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
 
+/* On the home page the navbar sits in the flow, as part of the centred block, instead of floating at the top. */
+.home .navbar {
+	position: static;
+	transform: none;
+	margin: 0 0 var(--logo-gap);
+}
+
+.header {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: flex-start;
+	width: 100%; /* full width, not just as wide as its content: centring is done by the flex alignment */
 	text-align: center;
 	font-family: var(--serif);
-	overflow-y: hidden;
 }
 
 #background {
@@ -44,7 +57,7 @@ body {
 }
 
 .header .name {
-	font-size: clamp(1.8rem, 5svh, 3.5rem);
+	font-size: clamp(1.4rem, min(5svh, 10vw), 3.5rem); /* vw cap: fits narrow phones */
 	font-weight: 400;
 	letter-spacing: 0.12em;
 	margin-right: -0.12em; /* keeps it centred despite the trailing letter-spacing */
@@ -52,7 +65,7 @@ body {
 }
 
 .header .subheader h2 {
-	font-size: clamp(1.1rem, 3svh, 2rem);
+	font-size: clamp(0.9rem, min(3svh, 6vw), 2rem); /* vw cap: fits narrow phones */
 	font-weight: 400;
 	text-transform: uppercase;
 	letter-spacing: 0.3em;
