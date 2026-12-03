@@ -34,7 +34,7 @@
 	font: inherit;
 	padding: 0.5em 0.7em;
 	color: var(--deep-red);
-	background: hsl(30, 50%, 88%);
+	background: #fff;
 	border: 1px solid var(--gold);
 	border-radius: 0;
 }
